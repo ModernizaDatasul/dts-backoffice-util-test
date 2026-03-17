@@ -2,12 +2,15 @@
 
 # compiled output
 /thf2/dist
+/thf2/target
+/war-wildfly/target
 /tmp
 /out-tsc
 # Only exists if Bazel was run
 /bazel-out
 
 # dependencies
+/thf2/node
 /thf2/node_modules
 /thf2/package-lock.json
 
