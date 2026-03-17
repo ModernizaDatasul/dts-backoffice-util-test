@@ -1,5 +1,4 @@
-<po-page-list 
-    #poPageList
+<po-page-list #poPageList
     name="customerMaintList"
     [p-title]="literals?.customerMaintList"
     [p-disclaimer-group]="disclaimerGroup"
@@ -19,15 +18,17 @@
         [p-show-more-disabled]="!hasNext"
         (p-show-more)="search(true)"
         (p-change-visible-columns)="changeVisibleColumns($event)">
-    
+
         <ng-template p-table-cell-template let-column="column" let-row="row">
-            <po-select *ngIf="column.property === 'status'"
+            @if (column.property === 'status') {
+            <po-select
                 ngModel="{{row.status}}"
                 [p-placeholder]="literals?.selectItem"
                 [p-options]="filterStatusOptions"
                 (p-change)="changeStatusInTable(row, $event)">
             </po-select>
-        </ng-template>    
+            }
+        </ng-template>
 
         <ng-template p-table-column-template p-property="observation" let-value>
             <po-popover #popovObs
@@ -40,7 +41,7 @@
                     p-rows="4"
                     ngModel="{{value}}">
                 </po-textarea>
-                
+
                 <button (click)="onClickClosePopovObs()" (keyup.enter)="onClickClosePopovObs()" class="po-table-link po-pull-right">
                     {{ literals?.close }}
                 </button>
@@ -49,7 +50,7 @@
             <span>
                 <i #iconObs id="iconObs" class="po-table-link an an-file-text"></i>
             </span>
-        </ng-template>        
+        </ng-template>
     </po-table>
 
 </po-page-list>
@@ -79,7 +80,7 @@
             p-min="0"
             p-required>
         </po-number>
-     
+
         <po-datepicker-range class="po-md-12" name="filterAdmissDate"
             [(ngModel)]="filterAdmissDate"
             [p-label]="literals?.admissDate"
@@ -98,7 +99,7 @@
             p-field-label="BranchName"
             p-field-value="BranchCode"
             p-multiple="true">
-        </po-lookup>         
+        </po-lookup>
 
         <po-lookup class="po-md-12" name="filterCountryList"
             [(ngModel)]="filterCountryList"
@@ -111,7 +112,7 @@
             p-field-label="countryName"
             p-field-value="countryCode"
             p-multiple="true">
-        </po-lookup>        
+        </po-lookup>
 
         <po-multiselect class="po-md-12" name="filterStatusList"
             [(ngModel)]="filterStatusList"
@@ -124,7 +125,7 @@
         <po-switch class="po-md-12" name="filterActive"
             [(ngModel)]="filterActive"
             [p-label-off]="literals?.no"
-            [p-label-on]="literals?.yes"            
+            [p-label-on]="literals?.yes"
             [p-label]="literals?.active">
         </po-switch>
     </div>
@@ -166,9 +167,10 @@
         [(ngModel)]="productRpw">
     </po-radio-group>
 
-    <app-totvs-schedule-execution *ngIf="productRpw==='EMS5'" #schParamEMS5
+    @if (productRpw==='EMS5') {
+    <app-totvs-schedule-execution #schParamEMS5
         programName="prog_exp_ems5"
-        externalName="prog_exp_ems5"        
+        externalName="prog_exp_ems5"
         programEMS5="true"
         programStyle="0"
         programVersion="1.00.00.001"
@@ -179,17 +181,20 @@
         hideRepeatExecution="true"
         (endExecution)="endExecutionScheduleRPW($event)">
     </app-totvs-schedule-execution>
+    }
 
-    <app-totvs-schedule-execution *ngIf="productRpw==='EMS2'" #schParamEMS2
+    @if (productRpw==='EMS2') {
+    <app-totvs-schedule-execution #schParamEMS2
         programName="prog_exp_ems2"
-        externalName="esp/prog_exp_ems2.p"      
+        externalName="esp/prog_exp_ems2.p"
         [parameters]="parametersRpw"
         [paramDigitDef]="paramDigitDefRpw"
         [paramDigitData]="paramDigitDataRpw"
         [disabledParams]="disableParamRpw"
         loading="true"
         (endExecution)="endExecutionScheduleRPW($event)">
-    </app-totvs-schedule-execution>    
+    </app-totvs-schedule-execution>
+    }
 </po-modal>
 
 <po-modal #modalOrderGeneration
@@ -197,8 +202,7 @@
     [p-title]="literals?.order">
 
     <div class="po-row">
-       <po-lookup class="po-md-6"
-            name="executionServer"
+        <po-lookup class="po-md-6" name="executionServer"
             [p-label]="literals?.rpwService"
             p-placeholder="Servidor RPW"
             [p-columns]="zoomRpwServiceColumns"
@@ -207,7 +211,7 @@
             p-field-label="name"
             p-field-value="code"
             [(ngModel)]="executionServer">
-        </po-lookup>    
+        </po-lookup>
 
         <po-radio-group class="po-md-3"
             [p-label]="literals?.product"
@@ -218,7 +222,7 @@
         <po-button class="po-md-3 po-mt-4"
             [p-label]="literals?.scheduling"
             (p-click)="scheduling()">
-        </po-button>    
+        </po-button>
     </div>
 
     <div class="po-row">
@@ -231,7 +235,7 @@
         <po-button class="po-md-3 po-mt-4"
             [p-label]="literals?.search"
             (p-click)="getExecution('jobScheduleID')">
-        </po-button>    
+        </po-button>
 
         <po-button class="po-md-3 po-mt-4"
             [p-label]="literals?.followUp"
@@ -249,7 +253,7 @@
         <po-button class="po-md-3 po-mt-4"
             [p-label]="literals?.search"
             (p-click)="getExecution('executionID')">
-        </po-button>    
+        </po-button>
 
         <po-button class="po-md-3 po-mt-4"
             [p-label]="literals?.followUp"
@@ -264,7 +268,7 @@
         [p-loading]="orderLoading"
         [p-columns]="orderColumns"
         [p-items]="orderItems">
-    </po-table>    
+    </po-table>
 
 </po-modal>
 
@@ -275,7 +279,7 @@
     [p-secondary-action]="cancelUpload">
 
     <div class="po-md-12">
-       <p [innerHTML]="literals?.uploadMessage"></p>
+        <p [innerHTML]="literals?.uploadMessage"></p>
     </div>
 
     <br><br>
@@ -289,4 +293,4 @@
         [p-url]="apiUploadUrl">
     </po-upload>
 
-</po-modal>    
+</po-modal>

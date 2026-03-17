@@ -6,12 +6,12 @@
           p-label="PoThemeDefault (PO-UI Theme)"
           [p-kind]="isThemeActive('default') ? 'primary' : 'secondary'"
           (p-click)="changeTheme('default')"
-        />
+          />
         <po-button
           p-label="MyTheme (Custom Theme)"
           [p-kind]="isThemeActive('mytheme') ? 'primary' : 'secondary'"
           (p-click)="changeTheme('myTheme')"
-        />
+          />
       </div>
       <div style="gap: 16px; display:flex">
         <po-radio-group
@@ -21,7 +21,7 @@
           [(ngModel)]="themeType"
           [p-options]="themeTypeOptions"
           (p-change)="changeThemeType($event)"
-        >
+          >
         </po-radio-group>
         <po-radio-group
           p-label="Accessibility"
@@ -30,7 +30,7 @@
           [(ngModel)]="themeA11y"
           [p-options]="themeA11yOptions"
           (p-change)="changeThemeA11y($event)"
-        >
+          >
         </po-radio-group>
         <po-radio-group
           p-label="Size"
@@ -39,7 +39,7 @@
           [(ngModel)]="themeSize"
           [p-options]="themeSizeOptions"
           (p-change)="changeThemeSize($event)"
-        >
+          >
         </po-radio-group>
       </div>
     </div>
@@ -53,7 +53,7 @@
         <div
           class="typography-title-wrapper"
           [style.color]="'var(--color-brand-01-base)'"
-        >
+          >
           <span [style.fontFamily]="fontFamilyTheme">{{
             fontFamilyTheme
           }}</span>
@@ -63,7 +63,7 @@
         <div
           class="typography-title-wrapper"
           [style.color]="'var(--color-brand-01-base)'"
-        >
+          >
           <span [style.fontFamily]="fontFamilyThemeBold">{{
             fontFamilyThemeBold
           }}</span>
@@ -72,11 +72,11 @@
       <po-widget
         p-title="--font-family-theme-extra-light"
         class="po-md-4 extra-light"
-      >
+        >
         <div
           class="typography-title-wrapper"
           [style.color]="'var(--color-brand-01-base)'"
-        >
+          >
           <span [style.fontFamily]="fontFamilyThemeExtraLight">{{
             fontFamilyThemeExtraLight
           }}</span>
@@ -91,17 +91,17 @@
     <po-tabs>
       <po-tab p-label="--color-brand-*" [p-active]="true">
         <div style="display: grid; gap: 16px;">
-          <div
-            class="buttongroup-container"
-            *ngFor="let brand of getArrayFormObject(colors.brand)"
-          >
-            <po-button
-              *ngFor="let tone of getArrayFormObject(brand[1])"
-              [style.--background-color]="tone[1]"
-              [style.--background-hover]="tone[1]"
-              [style.--background-pressed]="tone[1]"
-              [p-label]="brand[0] + '-' + tone[0]"
-              [style.--color]="getTextColor(tone[0])"
+          @for (brand of getArrayFormObject(colors.brand); track brand) {
+            <div
+              class="buttongroup-container"
+              >
+              @for (tone of getArrayFormObject(brand[1]); track tone) {
+                <po-button
+                  [style.--background-color]="tone[1]"
+                  [style.--background-hover]="tone[1]"
+                  [style.--background-pressed]="tone[1]"
+                  [p-label]="brand[0] + '-' + tone[0]"
+                  [style.--color]="getTextColor(tone[0])"
               (p-click)="
                 copyClipboard(
                   'var(--color-brand-' +
@@ -112,42 +112,45 @@
                     tone[1]
                 )
               "
-            ></po-button>
-          </div>
+                ></po-button>
+              }
+            </div>
+          }
         </div>
       </po-tab>
       <po-tab p-label="--color-action-*">
         <div style="display: grid; gap: 16px;">
           <div class="buttongroup-container">
-            <po-button
-              *ngFor="let action of getArrayFormObject(colors.action)"
-              [style.--background-color]="action[1]"
-              [style.--background-hover]="action[1]"
-              [style.--background-pressed]="action[1]"
-              [p-label]="action[0]"
-              [style.--color]="getTextColor(action[0])"
+            @for (action of getArrayFormObject(colors.action); track action) {
+              <po-button
+                [style.--background-color]="action[1]"
+                [style.--background-hover]="action[1]"
+                [style.--background-pressed]="action[1]"
+                [p-label]="action[0]"
+                [style.--color]="getTextColor(action[0])"
               (p-click)="
                 copyClipboard(
                   'var(--color-action-' + action[0] + ') //' + action[1]
                 )
               "
-            ></po-button>
+              ></po-button>
+            }
           </div>
         </div>
       </po-tab>
       <po-tab p-label="--color-neutral-*">
         <div style="display: grid; gap: 16px;">
-          <div
-            class="buttongroup-container"
-            *ngFor="let neutral of getArrayFormObject(colors.neutral)"
-          >
-            <po-button
-              *ngFor="let tone of getArrayFormObject(neutral[1])"
-              [style.--background-color]="tone[1]"
-              [style.--background-hover]="tone[1]"
-              [style.--background-pressed]="tone[1]"
-              [p-label]="neutral[0] + '-' + tone[0]"
-              [style.--color]="getTextColor(tone[0])"
+          @for (neutral of getArrayFormObject(colors.neutral); track neutral) {
+            <div
+              class="buttongroup-container"
+              >
+              @for (tone of getArrayFormObject(neutral[1]); track tone) {
+                <po-button
+                  [style.--background-color]="tone[1]"
+                  [style.--background-hover]="tone[1]"
+                  [style.--background-pressed]="tone[1]"
+                  [p-label]="neutral[0] + '-' + tone[0]"
+                  [style.--color]="getTextColor(tone[0])"
               (p-click)="
                 copyClipboard(
                   'var(--color-neutral-' +
@@ -158,23 +161,25 @@
                     tone[1]
                 )
               "
-            ></po-button>
-          </div>
+                ></po-button>
+              }
+            </div>
+          }
         </div>
       </po-tab>
       <po-tab p-label="--color-feedback-*">
         <div style="display: grid; gap: 16px;">
-          <div
-            class="buttongroup-container"
-            *ngFor="let feedback of getArrayFormObject(colors.feedback)"
-          >
-            <po-button
-              *ngFor="let tone of getArrayFormObject(feedback[1])"
-              [style.--background-color]="tone[1]"
-              [style.--background-hover]="tone[1]"
-              [style.--background-pressed]="tone[1]"
-              [p-label]="feedback[0] + '-' + tone[0]"
-              [style.--color]="getTextColor(tone[0])"
+          @for (feedback of getArrayFormObject(colors.feedback); track feedback) {
+            <div
+              class="buttongroup-container"
+              >
+              @for (tone of getArrayFormObject(feedback[1]); track tone) {
+                <po-button
+                  [style.--background-color]="tone[1]"
+                  [style.--background-hover]="tone[1]"
+                  [style.--background-pressed]="tone[1]"
+                  [p-label]="feedback[0] + '-' + tone[0]"
+                  [style.--color]="getTextColor(tone[0])"
               (p-click)="
                 copyClipboard(
                   'var(--color-feedback-' +
@@ -185,8 +190,10 @@
                     tone[1]
                 )
               "
-            ></po-button>
-          </div>
+                ></po-button>
+              }
+            </div>
+          }
         </div>
       </po-tab>
     </po-tabs>
