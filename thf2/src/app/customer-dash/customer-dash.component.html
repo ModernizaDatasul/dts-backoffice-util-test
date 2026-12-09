@@ -1,13 +1,13 @@
 <po-page-default
-  [p-title]="literals?.customerDash"
+  [p-title]="$safeNavigationMigration(literals?.customerDash)"
   [p-breadcrumb]="breadcrumb">
 
   <po-tabs>
     <po-tab p-label="Pedidos" [p-active]="true">
       <div class="po-row po-sm-12 po-md-8 po-lg-6 po-lx-6">
         <po-select name="selectCustomer" class="po-sm-12 po-md-12 po-lg-12 po-lx-12"
-          [p-label]="literals?.customer"
-          [p-placeholder]="literals?.customer"
+          [p-label]="$safeNavigationMigration(literals?.customer)"
+          [p-placeholder]="$safeNavigationMigration(literals?.customer)"
           [p-options]="customerOptions"
           [(ngModel)]="selectCustomer"
           (p-change)="changeCustomer()">
@@ -19,27 +19,27 @@
       <div class="po-row po-sm-12 po-md-12 po-lg-12 po-lx-12">
 
         <po-widget name="customerInfo" class="po-sm-12 po-md-4 po-lg-4 po-lx-6"
-          [p-title]="literals?.customerInfo"
+          [p-title]="$safeNavigationMigration(literals?.customerInfo)"
           [p-disabled]="disableCustDetail"
-          [p-primary-label]="literals?.detail"
+          [p-primary-label]="$safeNavigationMigration(literals?.detail)"
           (p-primary-action)="detailCustomer()">
 
           <po-info nome="customerName"
             p-orientation="horizontal"
-            [p-label]="literals?.customerName"
+            [p-label]="$safeNavigationMigration(literals?.customerName)"
             [p-value]="customer.name">
           </po-info>
 
           <po-info nome="customerCountry"
             p-orientation="horizontal"
-            [p-label]="literals?.customerCountry"
+            [p-label]="$safeNavigationMigration(literals?.customerCountry)"
             [p-value]="customer.country">
           </po-info>
 
         </po-widget>
 
         <po-widget name="orderInfo" class="po-sm-12 po-md-8 po-lg-8 po-lx-6"
-          [p-title]="literals?.orderInfo"
+          [p-title]="$safeNavigationMigration(literals?.orderInfo)"
           [p-disabled]="disableCustDetail">
 
           <po-table

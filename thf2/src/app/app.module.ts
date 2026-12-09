@@ -6,7 +6,7 @@ import localeEn from '@angular/common/locales/en';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { PoModule, PoI18nModule, PoI18nPipe } from '@po-ui/ng-components';
 import { PoI18nConfig } from '@po-ui/ng-components';
 
@@ -108,7 +108,7 @@ const i18nConfig: PoI18nConfig = {
         TotvsScheduleExecutionService,
         HeroesService,
         MenuDatasulService,
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ]
 })
 export class AppModule { }

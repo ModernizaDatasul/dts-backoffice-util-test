@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { PoI18nPipe, PoI18nService, PoNotificationService, PoDialogService } from '@po-ui/ng-components';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin, Subscription } from 'rxjs';
@@ -7,6 +7,7 @@ import { forkJoin, Subscription } from 'rxjs';
     selector: 'app-teste',
     templateUrl: './teste.component.html',
     styleUrls: ['./teste.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TesteComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { IHeroes } from '../shared/model/heroes.model';
 import { HeroesService } from '../shared/services/heroes.service';
 import { TotvsResponse } from 'dts-backoffice-util';
@@ -8,6 +8,7 @@ import { PoSlideItem } from '@po-ui/ng-components';
     selector: 'app-heroes-view',
     templateUrl: './heroes-view.component.html',
     styleUrls: ['./heroes-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HeroesViewComponent implements OnInit {

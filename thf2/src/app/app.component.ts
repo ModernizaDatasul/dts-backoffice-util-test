@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PoI18nService } from '@po-ui/ng-components';
 import { Router } from '@angular/router';
 import { BreadcrumbControlService } from 'dts-backoffice-util';
@@ -9,6 +9,7 @@ import packageInfo from '../../package.json';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent {

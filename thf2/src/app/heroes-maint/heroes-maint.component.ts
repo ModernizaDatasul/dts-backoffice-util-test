@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PoDecimalComponent, PoTableColumn } from '@po-ui/ng-components';
 import { IHeroes, Heroes } from '../shared/model/heroes.model';
 import { HeroesService } from '../shared/services/heroes.service';
@@ -8,6 +8,7 @@ import { TotvsResponse } from 'dts-backoffice-util';
     selector: 'app-heroes-maint',
     templateUrl: './heroes-maint.component.html',
     styleUrls: ['./heroes-maint.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HeroesMaintComponent implements OnInit {

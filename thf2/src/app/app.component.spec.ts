@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { BrowserDynamicTestingModule } from '@angular/platform-browser-dynamic/testing';
@@ -21,8 +21,8 @@ describe('AppComponent', () => {
             }
           }
         },
-        provideHttpClient(),
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
       ],
       imports: [
         BrowserTestingModule,

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PoI18nPipe, PoI18nService, PoNotificationService, PoTableColumn, PoBreadcrumb, PoRadioGroupOption } from '@po-ui/ng-components';
 import { PoDialogService } from '@po-ui/ng-components';
@@ -13,6 +13,7 @@ import { BreadcrumbControlService } from 'dts-backoffice-util';
     selector: 'app-customer-maint-detail',
     templateUrl: './customer-maint.detail.component.html',
     styleUrls: ['./customer-maint.detail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CustomerMaintDetailComponent implements OnInit, OnDestroy {

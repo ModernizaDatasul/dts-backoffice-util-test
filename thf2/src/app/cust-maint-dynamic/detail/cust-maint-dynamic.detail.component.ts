@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PoBreadcrumb } from '@po-ui/ng-components';
 import { BreadcrumbControlService } from 'dts-backoffice-util';
@@ -9,6 +9,7 @@ import { CustomerService } from '../../shared/services/customer.service';
     selector: 'app-cust-maint-dynamic-detail',
     templateUrl: './cust-maint-dynamic.detail.component.html',
     styleUrls: ['./cust-maint-dynamic.detail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CustMaintDynamicDetailComponent implements OnInit, OnDestroy {

@@ -1,6 +1,6 @@
 <po-page-list #poPageList
     name="customerMaintList"
-    [p-title]="literals?.customerMaintList"
+    [p-title]="$safeNavigationMigration(literals?.customerMaintList)"
     [p-disclaimer-group]="disclaimerGroup"
     [p-filter]="filterSettings"
     [p-breadcrumb]="breadcrumb"
@@ -23,7 +23,7 @@
             @if (column.property === 'status') {
             <po-select
                 ngModel="{{row.status}}"
-                [p-placeholder]="literals?.selectItem"
+                [p-placeholder]="$safeNavigationMigration(literals?.selectItem)"
                 [p-options]="filterStatusOptions"
                 (p-change)="changeStatusInTable(row, $event)">
             </po-select>
@@ -32,7 +32,7 @@
 
         <ng-template p-table-column-template p-property="observation" let-value>
             <po-popover #popovObs
-                [p-title]="literals?.observation"
+                [p-title]="$safeNavigationMigration(literals?.observation)"
                 p-trigger="click"
                 [p-target]="iconObs">
 
@@ -57,15 +57,15 @@
 
 <po-modal #modalAdvanceSearch
     p-size="sm"
-    [p-title]="literals?.modalAdvanceSearch"
+    [p-title]="$safeNavigationMigration(literals?.modalAdvanceSearch)"
     [p-primary-action]="confirmAdvSearchAction"
     [p-secondary-action]="cancelAdvSearchAction">
 
     <div class="po-row">
         <po-number class="po-md-6" name="codeInitial"
             [(ngModel)]="filterCode.valInitial"
-            [p-label]="literals?.codeInitial"
-            [p-placeholder]="literals?.codeInitial"
+            [p-label]="$safeNavigationMigration(literals?.codeInitial)"
+            [p-placeholder]="$safeNavigationMigration(literals?.codeInitial)"
             p-minlength="1"
             p-maxlength="9"
             p-min="0">
@@ -73,8 +73,8 @@
 
         <po-number class="po-md-6" name="codeFinal"
             [(ngModel)]="filterCode.valFinal"
-            [p-label]="literals?.codeFinal"
-            [p-placeholder]="literals?.codeFinal"
+            [p-label]="$safeNavigationMigration(literals?.codeFinal)"
+            [p-placeholder]="$safeNavigationMigration(literals?.codeFinal)"
             p-minlength="1"
             p-maxlength="9"
             p-min="0"
@@ -83,15 +83,15 @@
 
         <po-datepicker-range class="po-md-12" name="filterAdmissDate"
             [(ngModel)]="filterAdmissDate"
-            [p-label]="literals?.admissDate"
+            [p-label]="$safeNavigationMigration(literals?.admissDate)"
             p-clean
             p-required>
         </po-datepicker-range>
 
         <po-lookup class="po-md-12" name="filterBranchList"
             [(ngModel)]="filterBranchList"
-            [p-label]="literals?.branch"
-            [p-placeholder]="literals?.all"
+            [p-label]="$safeNavigationMigration(literals?.branch)"
+            [p-placeholder]="$safeNavigationMigration(literals?.all)"
             [p-columns]="zoomBranchColumns"
             [p-field-format]="fieldBranchFormat"
             [p-filter-service]="servBranch"
@@ -103,8 +103,8 @@
 
         <po-lookup class="po-md-12" name="filterCountryList"
             [(ngModel)]="filterCountryList"
-            [p-label]="literals?.country"
-            [p-placeholder]="literals?.all"
+            [p-label]="$safeNavigationMigration(literals?.country)"
+            [p-placeholder]="$safeNavigationMigration(literals?.all)"
             [p-columns]="zoomCountryColumns"
             [p-field-format]="fieldCountryFormat"
             [p-filter-service]="servCountry"
@@ -116,17 +116,17 @@
 
         <po-multiselect class="po-md-12" name="filterStatusList"
             [(ngModel)]="filterStatusList"
-            [p-label]="literals?.status"
-            [p-placeholder]="literals?.all"
+            [p-label]="$safeNavigationMigration(literals?.status)"
+            [p-placeholder]="$safeNavigationMigration(literals?.all)"
             [p-options]="filterStatusOptions"
             p-required="true">
         </po-multiselect>
 
         <po-switch class="po-md-12" name="filterActive"
             [(ngModel)]="filterActive"
-            [p-label-off]="literals?.no"
-            [p-label-on]="literals?.yes"
-            [p-label]="literals?.active">
+            [p-label-off]="$safeNavigationMigration(literals?.no)"
+            [p-label-on]="$safeNavigationMigration(literals?.yes)"
+            [p-label]="$safeNavigationMigration(literals?.active)">
         </po-switch>
     </div>
 
@@ -134,7 +134,7 @@
 
 <po-modal #modalTotalByStatus
     p-size="sm"
-    [p-title]="literals?.totalByStatus">
+    [p-title]="$safeNavigationMigration(literals?.totalByStatus)">
 
     <po-table
         p-selectable="false"
@@ -148,17 +148,17 @@
 
 <po-modal #modalScheduleRPW
     p-size="md"
-    [p-title]="literals?.scheduleRPW"
+    [p-title]="$safeNavigationMigration(literals?.scheduleRPW)"
     [p-primary-action]="confirmScheduleRPW"
     [p-secondary-action]="cancelScheduleRPW">
 
     <po-button class="po-md-4"
-        [p-label]="literals?.enableDisable"
+        [p-label]="$safeNavigationMigration(literals?.enableDisable)"
         (p-click)="onEnableDisableParam()">
     </po-button>
 
     <po-button class="po-md-4"
-        [p-label]="literals?.getDataSchedule"
+        [p-label]="$safeNavigationMigration(literals?.getDataSchedule)"
         (p-click)="onGetDataSchedure()">
     </po-button>
 
@@ -199,11 +199,11 @@
 
 <po-modal #modalOrderGeneration
     p-size="lg"
-    [p-title]="literals?.order">
+    [p-title]="$safeNavigationMigration(literals?.order)">
 
     <div class="po-row">
         <po-lookup class="po-md-6" name="executionServer"
-            [p-label]="literals?.rpwService"
+            [p-label]="$safeNavigationMigration(literals?.rpwService)"
             p-placeholder="Servidor RPW"
             [p-columns]="zoomRpwServiceColumns"
             [p-field-format]="fieldRpwServiceFormat"
@@ -214,49 +214,49 @@
         </po-lookup>
 
         <po-radio-group class="po-md-3"
-            [p-label]="literals?.product"
+            [p-label]="$safeNavigationMigration(literals?.product)"
             [p-options]="productRpwOptions"
             [(ngModel)]="productRpw">
         </po-radio-group>
 
         <po-button class="po-md-3 po-mt-4"
-            [p-label]="literals?.scheduling"
+            [p-label]="$safeNavigationMigration(literals?.scheduling)"
             (p-click)="scheduling()">
         </po-button>
     </div>
 
     <div class="po-row">
         <po-input class="po-md-6"
-            [p-label]="literals?.jobScheduleID"
+            [p-label]="$safeNavigationMigration(literals?.jobScheduleID)"
             p-readonly="false"
             [(ngModel)]="jobScheduleID">
         </po-input>
 
         <po-button class="po-md-3 po-mt-4"
-            [p-label]="literals?.search"
+            [p-label]="$safeNavigationMigration(literals?.search)"
             (p-click)="getExecution('jobScheduleID')">
         </po-button>
 
         <po-button class="po-md-3 po-mt-4"
-            [p-label]="literals?.followUp"
+            [p-label]="$safeNavigationMigration(literals?.followUp)"
             (p-click)="followUp('jobScheduleID')">
         </po-button>
     </div>
 
     <div class="po-row">
         <po-input class="po-md-6"
-            [p-label]="literals?.executionID"
+            [p-label]="$safeNavigationMigration(literals?.executionID)"
             p-readonly="false"
             [(ngModel)]="executionID">
         </po-input>
 
         <po-button class="po-md-3 po-mt-4"
-            [p-label]="literals?.search"
+            [p-label]="$safeNavigationMigration(literals?.search)"
             (p-click)="getExecution('executionID')">
         </po-button>
 
         <po-button class="po-md-3 po-mt-4"
-            [p-label]="literals?.followUp"
+            [p-label]="$safeNavigationMigration(literals?.followUp)"
             (p-click)="followUp('executionID')">
         </po-button>
     </div>
@@ -274,18 +274,18 @@
 
 <po-modal #modalUpload
     p-size="sm"
-    [p-title]="literals?.upload"
+    [p-title]="$safeNavigationMigration(literals?.upload)"
     [p-primary-action]="confirmUpload"
     [p-secondary-action]="cancelUpload">
 
     <div class="po-md-12">
-        <p [innerHTML]="literals?.uploadMessage"></p>
+        <p [innerHTML]="$safeNavigationMigration(literals?.uploadMessage)"></p>
     </div>
 
     <br><br>
 
     <po-upload #uploadFiles
-        [p-label]="literals?.upload"
+        [p-label]="$safeNavigationMigration(literals?.upload)"
         [(ngModel)]="fileToSend"
         p-multiple="true"
         p-hide-send-button="true"
@@ -297,38 +297,38 @@
 
 <po-modal #modalExecMenu
     p-size="sm"
-    [p-title]="literals?.execMenu">
+    [p-title]="$safeNavigationMigration(literals?.execMenu)">
 
     <po-input
-        [p-label]="literals?.program"
+        [p-label]="$safeNavigationMigration(literals?.program)"
         [(ngModel)]="codProgMenu">
     </po-input>
 
     <po-input
-        [p-label]="literals?.parameters"
+        [p-label]="$safeNavigationMigration(literals?.parameters)"
         [(ngModel)]="codParams">
     </po-input>
 
     <po-select
-        [p-label]="literals?.programType"
+        [p-label]="$safeNavigationMigration(literals?.programType)"
         [(ngModel)]="programType"
         [p-options]="programTypeOptions">
     </po-select>
 
     <po-switch
-        [p-label]="literals?.openInParent"
-        [p-label-on]="literals?.yes"
-        [p-label-off]="literals?.no"
+        [p-label]="$safeNavigationMigration(literals?.openInParent)"
+        [p-label-on]="$safeNavigationMigration(literals?.yes)"
+        [p-label-off]="$safeNavigationMigration(literals?.no)"
         [(ngModel)]="openInParent">
     </po-switch>
 
     <po-button
-        [p-label]="literals?.execute"
+        [p-label]="$safeNavigationMigration(literals?.execute)"
         (p-click)="executeMenu()">
     </po-button>
 
     <po-button class="po-ml-4"
-        [p-label]="literals?.notification"
+        [p-label]="$safeNavigationMigration(literals?.notification)"
         (p-click)="executeNotification()">
     </po-button>
 

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PoBreadcrumb, PoI18nPipe, PoI18nService, PoNotificationService, PoDialogService, PoTableColumnLabel } from '@po-ui/ng-components';
 import { PoSelectOption, PoTableColumn } from '@po-ui/ng-components';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -16,6 +16,7 @@ import { IScheduleParameters } from 'dts-backoffice-util';
     selector: 'app-customer-dash',
     templateUrl: './customer-dash.component.html',
     styleUrls: ['./customer-dash.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CustomerDashComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PoDatepickerRange, PoI18nPipe, PoI18nService, PoNotificationService, PoRadioGroupOption, PoTableColumn, PoTableColumnLabel, PoTableComponent } from '@po-ui/ng-components';
 import { PoBreadcrumb, PoPageAction, PoPageListComponent } from '@po-ui/ng-components';
@@ -30,6 +30,7 @@ import { MenuDatasulService } from 'dts-backoffice-util';
     selector: 'app-customer-maint-list',
     templateUrl: './customer-maint.list.component.html',
     styleUrls: ['./customer-maint.list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CustomerMaintListComponent implements OnInit, OnDestroy {

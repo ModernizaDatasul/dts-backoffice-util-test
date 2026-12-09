@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PoModule } from '@po-ui/ng-components';
@@ -27,7 +27,7 @@ import { DtsBackofficeUtilsModule } from 'dts-backoffice-util';
         DtsBackofficeUtilsModule.forRoot()
     ],
     providers: [
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ]
 })
 export class CustomerMaintModule { }

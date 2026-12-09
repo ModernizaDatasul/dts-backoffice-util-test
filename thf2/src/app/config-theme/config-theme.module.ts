@@ -5,7 +5,7 @@ import { ConfigThemeRoutingModule } from './config-theme-routing.module';
 import { ConfigThemeComponent } from './config-theme.component';
 import { PoModule } from '@po-ui/ng-components';
 import { FormsModule } from '@angular/forms';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 @NgModule({
     declarations: [
@@ -18,7 +18,7 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
         ConfigThemeRoutingModule
     ],
     providers: [
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ]
 })
 export class ConfigThemeModule { }

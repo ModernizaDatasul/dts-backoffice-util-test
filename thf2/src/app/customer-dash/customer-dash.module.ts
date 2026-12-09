@@ -5,7 +5,7 @@ import { CustomerDashRoutingModule } from './customer-dash-routing.module';
 import { CustomerDashComponent } from './customer-dash.component';
 import { PoModule } from '@po-ui/ng-components';
 import { FormsModule } from '@angular/forms';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { DtsBackofficeUtilsModule } from 'dts-backoffice-util';
 
 @NgModule({
@@ -20,7 +20,7 @@ import { DtsBackofficeUtilsModule } from 'dts-backoffice-util';
         DtsBackofficeUtilsModule.forRoot()
     ],
     providers: [
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ]
 })
 export class CustomerDashModule { }

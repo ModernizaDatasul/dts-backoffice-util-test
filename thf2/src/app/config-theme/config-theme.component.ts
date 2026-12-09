@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PoNotificationService, PoRadioGroupOption, PoThemeA11yEnum, poThemeDefault, PoThemeService, PoThemeTypeEnum } from '@po-ui/ng-components';
 import { myTheme } from './my-theme.constant';
 
@@ -6,6 +6,7 @@ import { myTheme } from './my-theme.constant';
     selector: 'app-config-theme',
     templateUrl: './config-theme.component.html',
     styleUrls: ['./config-theme.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class ConfigThemeComponent {

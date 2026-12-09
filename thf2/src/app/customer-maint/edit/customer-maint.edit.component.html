@@ -13,8 +13,8 @@
 
         <po-number class="po-md-4" name="code"
             [(ngModel)]="customer.code"
-            [p-label]="literals?.code"
-            [p-placeholder]="literals?.code"
+            [p-label]="$safeNavigationMigration(literals?.code)"
+            [p-placeholder]="$safeNavigationMigration(literals?.code)"
             p-maxlength="9"
             p-minlength="1"
             p-min="0"
@@ -24,8 +24,8 @@
 
         <po-input class="po-md-8" name="shortName"
             [(ngModel)]="customer.shortName"
-            [p-label]="literals?.shortName"
-            [p-placeholder]="literals?.shortName"
+            [p-label]="$safeNavigationMigration(literals?.shortName)"
+            [p-placeholder]="$safeNavigationMigration(literals?.shortName)"
             p-maxlength=15
             p-clean
             p-required>
@@ -33,16 +33,16 @@
 
         <po-input class="po-md-12" name="name"
             [(ngModel)]="customer.name"
-            [p-label]="literals?.name"
-            [p-placeholder]="literals?.name"
+            [p-label]="$safeNavigationMigration(literals?.name)"
+            [p-placeholder]="$safeNavigationMigration(literals?.name)"
             p-maxlength=40
             p-clean>
         </po-input>
 
         <po-lookup class="po-md-4" name="country"
             [(ngModel)]="customer.country"
-            [p-label]="literals?.country"
-            [p-placeholder]="literals?.country"
+            [p-label]="$safeNavigationMigration(literals?.country)"
+            [p-placeholder]="$safeNavigationMigration(literals?.country)"
             p-field-label="countryName"
             p-field-value="countryCode"
             [p-columns]="zoomCountryColumns"
@@ -53,13 +53,13 @@
 
         <po-radio-group class="po-md-8" name="status"
             [(ngModel)]="customer.status"
-            [p-label]="literals?.status"
+            [p-label]="$safeNavigationMigration(literals?.status)"
             [p-options]="statusOptions"
             p-required>
         </po-radio-group>
 
         <po-divider class="po-sm-12 po-md-12 po-lg-12 po-lx-12"
-            [p-label]="literals?.contact">
+            [p-label]="$safeNavigationMigration(literals?.contact)">
         </po-divider>
 
         <div class="po-md-12">
@@ -69,7 +69,7 @@
                        po-lx-4 po-offset-lx-2"
                 (p-click)="contactAdd()"
                 p-icon="an an-plus"
-                [p-label]="literals?.contact"
+                [p-label]="$safeNavigationMigration(literals?.contact)"
                 p-kind="primary">
             </po-button>
         </div>
@@ -92,29 +92,29 @@
 
 <po-modal #modalEditContact
     p-size="sm"
-    [p-title]="literals?.contact"
+    [p-title]="$safeNavigationMigration(literals?.contact)"
     [p-primary-action]="confirmContact"
     [p-secondary-action]="cancelContact">
 
     <div class="po-row">
         <po-number class="po-md-12" name="seq"
             [(ngModel)]="contact.seq"
-            [p-label]="literals?.seq"
-            [p-placeholder]="literals?.seq"
+            [p-label]="$safeNavigationMigration(literals?.seq)"
+            [p-placeholder]="$safeNavigationMigration(literals?.seq)"
             p-readonly>
         </po-number>
 
         <po-input class="po-md-12" name="name"
             [(ngModel)]="contact.name"
-            [p-label]="literals?.name"
-            [p-placeholder]="literals?.name"
+            [p-label]="$safeNavigationMigration(literals?.name)"
+            [p-placeholder]="$safeNavigationMigration(literals?.name)"
             p-required>
         </po-input>
 
         <po-input class="po-md-12" name="phone"
             [(ngModel)]="contact.phone"
-            [p-label]="literals?.phone"
-            [p-placeholder]="literals?.phone"
+            [p-label]="$safeNavigationMigration(literals?.phone)"
+            [p-placeholder]="$safeNavigationMigration(literals?.phone)"
             p-required>
         </po-input>
     </div>

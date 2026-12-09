@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PoPageDynamicTableComponent, PoPageDynamicTableCustomTableAction } from '@po-ui/ng-templates';
 import { Subscription } from 'rxjs';
@@ -9,6 +9,7 @@ import { Customer } from '../../shared/model/customer.model';
     selector: 'app-cust-maint-dynamic-list',
     templateUrl: './cust-maint-dynamic.list.component.html',
     styleUrls: ['./cust-maint-dynamic.list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CustMaintDynamicListComponent implements OnInit, OnDestroy {
