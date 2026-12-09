@@ -294,3 +294,42 @@
     </po-upload>
 
 </po-modal>
+
+<po-modal #modalExecMenu
+    p-size="sm"
+    [p-title]="literals?.execMenu">
+
+    <po-input
+        [p-label]="literals?.program"
+        [(ngModel)]="codProgMenu">
+    </po-input>
+
+    <po-input
+        [p-label]="literals?.parameters"
+        [(ngModel)]="codParams">
+    </po-input>
+
+    <po-select
+        [p-label]="literals?.programType"
+        [(ngModel)]="programType"
+        [p-options]="programTypeOptions">
+    </po-select>
+
+    <po-switch
+        [p-label]="literals?.openInParent"
+        [p-label-on]="literals?.yes"
+        [p-label-off]="literals?.no"
+        [(ngModel)]="openInParent">
+    </po-switch>
+
+    <po-button
+        [p-label]="literals?.execute"
+        (p-click)="executeMenu()">
+    </po-button>
+
+    <po-button class="po-ml-4"
+        [p-label]="literals?.notification"
+        (p-click)="executeNotification()">
+    </po-button>
+
+</po-modal>

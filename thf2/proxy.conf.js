@@ -11,7 +11,7 @@ const PROXY_CONFIG = [
             "/jobScheduler",
             "/jobExecution"
         ],
-        target: "http://localhost:3000",
+        target: "http://localhost:3100",
         secure: false,
         changeOrigin: true,
         logLevel: "debug",

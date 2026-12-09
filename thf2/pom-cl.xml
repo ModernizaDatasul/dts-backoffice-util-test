@@ -3,12 +3,12 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/ma
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.totvs.thf</groupId>
-    <artifactId>dts-backoffice-util-test-parent</artifactId>   
+    <artifactId>dts-backoffice-util-test-parent</artifactId>
     <version>11.5.X-CL-SNAPSHOT</version>
     <relativePath>../pom-cl.xml</relativePath>
   </parent>
   <version>11.5.X-CL-SNAPSHOT</version>
-  <artifactId>dts-backoffice-util-test-thf2</artifactId>  
+  <artifactId>dts-backoffice-util-test-thf2</artifactId>
   <build>
     <plugins>
       <plugin>
@@ -26,12 +26,6 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/ma
             <fileset>
               <directory>node_modules</directory>
             </fileset>
-            <fileset>
-              <directory>.</directory>
-              <includes>
-                <include>package-lock.json</include>
-              </includes>
-            </fileset>
           </filesets>
         </configuration>
       </plugin>
@@ -46,8 +40,8 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/ma
               <goal>install-node-and-npm</goal>
             </goals>
             <configuration>
-              <nodeVersion>v20.19.0</nodeVersion>
-              <npmVersion>10.2.4</npmVersion>
+              <nodeVersion>v20.19.4</nodeVersion>
+              <npmVersion>10.8.2</npmVersion>
             </configuration>
           </execution>
 

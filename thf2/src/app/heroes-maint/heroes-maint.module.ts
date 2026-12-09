@@ -21,7 +21,8 @@ import { PoI18nPipe } from '@po-ui/ng-components';
         PoModule,
         FormsModule,
         ReactiveFormsModule,
-        HeroesMaintRoutingModule],
+        HeroesMaintRoutingModule
+    ],
     providers: [
         PoI18nPipe,
         provideHttpClient(withInterceptorsFromDi())

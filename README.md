@@ -4,7 +4,6 @@
 
 Projeto para realização de testes das bibliotecas:
 - [**dts-backoffice-util**](https://github.com/ModernizaDatasul/dts-backoffice-util/tree/master/projects/dts-backoffice-util)
-- [**dts-backoffice-kendo-grid**](https://github.com/ModernizaDatasul/dts-backoffice-util/tree/master/projects/dts-backoffice-kendo-grid)
 -  [**mock-totvs-builder**](https://github.com/ModernizaDatasul/mock-totvs-builder)
 
 Nele é possível verificar e testar as implementações das funcionalidades das bibliotecas de forma mais detalhadas, através de exemplos das implementações.
@@ -30,7 +29,7 @@ Para carregar o mock, utilizar o comando:<br>
 **npm run mock**<br>
 Na pasta **thf2/data** é possível visualizar, alterar e configurar os arquivos utilizados pelo Mock.<br>
 É possível fazer um consulta visual dos dados mockados, através do caminho:<br>
-**http://localhost:3000/**
+**http://localhost:3100/**
 
 <br>
 
@@ -50,4 +49,4 @@ Nem todas as entidades estão Mockadas, por exemplo os servidores RPW do Agendam
 <br>
 
 ## Funcionalidades
-Para o **dtsKendoGrid** existe um menu específico para acessar as telas de teste, mas para as demais funcionalidades não há, elas estão **"espalhadas"** pelas telas. Neste caso, para ver o exemplo da implementação, deve-se realizar uma pesquisa no projeto pelo nome da funcionalidade.
+Não há um menu ou tela específica para acessar as funcionalidades, elas estão **"espalhadas"** pelas telas. Neste caso, para ver o exemplo da implementação, deve-se realizar uma pesquisa no projeto pelo nome da funcionalidade.

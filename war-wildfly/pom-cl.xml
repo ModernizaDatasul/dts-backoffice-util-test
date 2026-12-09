@@ -3,7 +3,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/ma
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.totvs.thf</groupId>
-    <artifactId>dts-backoffice-util-test-parent</artifactId>   
+    <artifactId>dts-backoffice-util-test-parent</artifactId>
     <version>11.5.X-CL-SNAPSHOT</version>
     <relativePath>../pom-cl.xml</relativePath>
   </parent>
@@ -26,6 +26,6 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/ma
         </webResources>
         </configuration>
       </plugin>
-    </plugins>       
+    </plugins>
   </build>
 </project>

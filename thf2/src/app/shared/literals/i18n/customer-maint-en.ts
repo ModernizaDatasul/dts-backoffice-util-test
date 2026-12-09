@@ -69,5 +69,14 @@ export const customerMaintEn = {
     getDataSchedule: 'Get Data Schedule',
     selectLine: 'Select Line',
     execMenu: 'Execute Prog Menu',
-    uploadMessage: 'Enter a valid <b>file</b> to be sent to the <i><b>Server</b></i> !!!'
+    uploadMessage: 'Enter a valid <b>file</b> to be sent to the <i><b>Server</b></i> !!!',
+
+    program: 'Program',
+    parameters: 'Parameters',
+    programType: 'Program Type',
+    progress: 'Progress',
+    thf: 'THF',
+    poui: 'PO-UI',
+    openInParent: 'Open in the Same Browser Tab',
+    notification: 'Notification'
 };

@@ -11,6 +11,7 @@ export class CustomerService {
 
     //private apiBaseUrl = '/dts/datasul-rest/resources/prg/fin/v1/customer';
     private apiBaseUrl = '/customer';
+    //private apiBaseUrl = 'http://localhost:3100/customer';
     //private apiBaseUrl = '/dts/datasul-rest/resources/prg/fin/v1/mdcustomer';
     //private apiBaseUrl = '/dts/datasul-rest/resources/prg/fin/v1/shareholder';
 

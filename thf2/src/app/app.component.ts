@@ -22,17 +22,6 @@ export class AppComponent {
             ]
         },
         {
-            label: 'Kendo', shortLabel: 'Kendo', subItems: [
-                { label: 'KendoGrid - Básico', action: this.goTo.bind(this, '/kendoxBasic') },
-                { label: 'KendoGrid x poTable', action: this.goTo.bind(this, '/kendoxTable') },
-                { label: 'KendoGrid x Modal', action: this.goTo.bind(this, '/kendoxModal') },
-                { label: 'KendoGrid x List', action: this.goTo.bind(this, '/kendoxList') },
-                { label: 'KendoGrid x KendoGrid', action: this.goTo.bind(this, '/kendoxKendo') },
-                { label: 'KendoGrid x KendoPuro', action: this.goTo.bind(this, '/kendoxKendoPuro') }
-
-            ]
-        },
-        {
             label: 'Heróis', shortLabel: 'Heróis', subItems: [
                 { label: 'Teste de Heróis', action: this.goTo.bind(this, '/heroesMaint') },
                 { label: 'Consulta Heróis', action: this.goTo.bind(this, '/heroesView') },

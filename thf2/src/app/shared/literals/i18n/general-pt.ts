@@ -13,6 +13,7 @@ export const generalPt = {
     apply: 'Aplicar',
     atz: 'Atualizar',
     print: 'Imprimir',
+    execute: 'Executar',
     noData: 'Nenhum dado encontrado',
     modalCancelEditTitle: 'Deseja cancelar as alterações ?',
     modalCancelEditMessage: 'Tem certeza que deseja descartar as alterações ?',

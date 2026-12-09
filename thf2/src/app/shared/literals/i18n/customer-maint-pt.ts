@@ -69,5 +69,14 @@ export const customerMaintPt = {
     getDataSchedule: 'Busca Dados Agenda',
     selectLine: 'Seleciona Linha',
     execMenu: 'Executa Prog Menu',
-    uploadMessage: 'Informe um <b>arquivo</b> válido para ser enviado ao <i><b>Servidor</b></i> !!!'
+    uploadMessage: 'Informe um <b>arquivo</b> válido para ser enviado ao <i><b>Servidor</b></i> !!!',
+
+    program: 'Programa',
+    parameters: 'Parâmetros',
+    programType: 'Tipo de Programa',
+    progress: 'Progress',
+    thf: 'THF',
+    poui: 'PO-UI',
+    openInParent: 'Abrir na mesma Aba do Navegador',
+    notification: 'Notificação'
 };

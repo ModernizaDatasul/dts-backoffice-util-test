@@ -13,6 +13,7 @@ export const generalEs = {
     apply: 'Aplicar',
     atz: 'Actualizar',
     print: 'Imprimir',
+    execute: 'Ejecutar',
     noData: 'Datos no encontrados',
     modalCancelEditTitle: '¿Desea cancelar los cambios?',
     modalCancelEditMessage: '¿Está seguro de que desea descartar los cambios?',

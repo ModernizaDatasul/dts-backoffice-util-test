@@ -1,5 +1,5 @@
+import { PoTableColumnLabel } from '@po-ui/ng-components';
 import { IContact } from './contact.model';
-import { DtsLabel } from 'dts-backoffice-kendo-grid';
 
 export interface ICustomer {
     code: number;
@@ -48,7 +48,7 @@ export class Customer implements ICustomer {
         return item.code.toString();
     }
 
-    static statusLabelList(literals: Record<string, string>): DtsLabel[] {
+    static statusLabelList(literals: Record<string, string>): PoTableColumnLabel[] {
         return [
             { value: 1, label: literals['active'], color: 'color-11' },
             { value: 2, label: literals['inactive'], color: 'color-07' },
@@ -56,7 +56,7 @@ export class Customer implements ICustomer {
         ];
     }
 
-    static statesSubtitleList(literals: Record<string, string>): DtsLabel[] {
+    static statesSubtitleList(literals: Record<string, string>): PoTableColumnLabel[] {
         return [
             { value: 'RS', label: literals['rsTag'], color: 'color-01', tooltip: literals['rsDesc'] },
             { value: 'SC', label: literals['scTag'], color: 'color-05', tooltip: literals['scDesc'] },

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PoDatepickerRange, PoI18nPipe, PoI18nService, PoNotificationService, PoRadioGroupOption, PoTableColumn, PoTableComponent } from '@po-ui/ng-components';
+import { PoDatepickerRange, PoI18nPipe, PoI18nService, PoNotificationService, PoRadioGroupOption, PoTableColumn, PoTableColumnLabel, PoTableComponent } from '@po-ui/ng-components';
 import { PoBreadcrumb, PoPageAction, PoPageListComponent } from '@po-ui/ng-components';
 import { PoSelectOption, PoLookupColumn, PoUploadComponent } from '@po-ui/ng-components';
 import { PoTableAction, PoDisclaimer, PoDisclaimerGroup, PoPageFilter, PoModalComponent, PoModalAction } from '@po-ui/ng-components';
@@ -12,7 +12,6 @@ import { BranchService } from '../../shared/services/branch.service';
 import { CountryService } from '../../shared/services/country.service';
 import { ICountry } from '../../shared/model/country.model';
 import { IFilterRangeNumber } from 'dts-backoffice-util';
-import { IScheduleParameters } from 'dts-backoffice-util';
 import { FilterRangeUtil } from 'dts-backoffice-util';
 import { DisclaimerUtil } from 'dts-backoffice-util';
 import { FieldValidationUtil } from 'dts-backoffice-util';
@@ -23,10 +22,9 @@ import { TotvsScheduleExecutionComponent } from 'dts-backoffice-util';
 import { IOrder } from '../../shared/model/order.model';
 import { OrderService } from '../../shared/services/order.service';
 import { TotvsScheduleExecutionService } from 'dts-backoffice-util';
-import { ExecutionParameters, IExecutionStatus } from 'dts-backoffice-util';
+import { ExecutionParameters, IExecutionStatus, IScheduleParameters } from 'dts-backoffice-util';
 import { map } from 'rxjs/operators';
 import { MenuDatasulService } from 'dts-backoffice-util';
-import { DtsLabel } from 'dts-backoffice-kendo-grid';
 
 @Component({
     selector: 'app-customer-maint-list',
@@ -41,6 +39,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     @ViewChild('modalScheduleRPW', { static: true }) modalScheduleRPW: PoModalComponent;
     @ViewChild('modalOrderGeneration', { static: true }) modalOrderGeneration: PoModalComponent;
     @ViewChild('modalUpload', { static: true }) modalUpload: PoModalComponent;
+    @ViewChild('modalExecMenu', { static: true }) modalExecMenu: PoModalComponent;
     @ViewChild('schParamEMS5', { static: false }) schParamEMS5: TotvsScheduleExecutionComponent;
     @ViewChild('schParamEMS2', { static: false }) schParamEMS2: TotvsScheduleExecutionComponent;
     @ViewChild('uploadFiles', { static: true }) uploadFiles: PoUploadComponent;
@@ -52,7 +51,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
     expandables = [''];
 
-    statusLabelList: DtsLabel[];
+    statusLabelList: PoTableColumnLabel[];
 
     disclaimers: PoDisclaimer[] = [];
     disclaimerGroup: PoDisclaimerGroup;
@@ -117,7 +116,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     pageActions: PoPageAction[];
 
     productRpw = 'EMS5';
-    productRpwOptions = Array<PoRadioGroupOption>();
+    productRpwOptions = new Array<PoRadioGroupOption>();
     parametersRpw = new Array<object>();
     paramDigitDefRpw = new Array<object>();
     paramDigitDataRpw = new Array<object>();
@@ -128,6 +127,12 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     public apiUploadUrl: string;
 
     initPos = true;
+
+    codProgMenu = 'html.financialManagement';
+    codParams = '';
+    programType = 'PO-UI';
+    programTypeOptions = new Array<PoSelectOption>();
+    openInParent = true;
 
     constructor(
         private poI18nPipe: PoI18nPipe,
@@ -417,7 +422,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
             execParam.programName = 'prog_exp_ems5';
             execParam.externalName = 'prog_exp_ems5';
             execParam.programEMS5 = true;
-            execParam.programStyle = 40;
+            execParam.programStyle = 0;
             execParam.programVersion = '1.00.00.001';
             execParam.paramSelections = this.paramSelectionsRpw;
         }
@@ -760,11 +765,17 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
         //this.TableCustomer.selectRowItem(item => item.code === 3);
     }
 
-    execMenu(): void {
-        /* Os metodos testados aqui (dentro do método execMenu), realizam uma integração direta com o 
-           Menu do Datasul (parte HTML do Menu). Portanto, eles somente funcionam quando o projeto está 
-           sendo executado por dentro do Menu do Datasul. Para realizar o teste, é necessário: compilar 
-           o projeto, jogar o .war o tomcat, cadastrar o projeto no menu e executar */
+    openExecMenu(): void {
+        this.modalExecMenu.open();
+    }
+
+    executeMenu(): void {
+        /*
+        Os metodos testados aqui (dentro do método execMenu), realizam uma integração direta com o 
+        Menu do Datasul (parte HTML do Menu). Portanto, eles somente funcionam quando o projeto está 
+        sendo executado por dentro do Menu do Datasul. Para realizar o teste, é necessário: compilar 
+        o projeto, jogar o .war o tomcat, cadastrar o projeto no menu e executar
+           
         const program = {
             prg: 'fchapb222',
             params: [
@@ -776,19 +787,42 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
                 { 'type': 'character', 'value': '1' }
             ]
         };
+        this.menuDatasulService.callProgress(program);
 
-        //parent.postMessage({ program: program }, "*");
+        this.menuDatasulService.callProgress({ prg: 'bas_tit_ap_fin' });
 
-        parent.postMessage({ program: { prg: 'bas_tit_ap_fin' } }, "*");
+        this.menuDatasulService.openPath('html.inquiryItem', '1509;10;1', true);
 
-        //
+        this.menuDatasulService.openPath('html.customerMaint', '', true);
 
-        //this.menuDatasulService.callProgress(program);
+        this.menuDatasulService.openTHF('dts/mcd/relatpricetableestab', '', true);
+        */
 
-        //this.menuDatasulService.openPath('html.inquiryItem', '1509;10;1', true);
+        switch (this.programType) {
+            case 'PROGRESS':
+                let program = {};
+                program['prg'] = this.codProgMenu;
 
-        //this.menuDatasulService.openPath('html.customerMaint', 'sub-menu-2', true);
+                if (this.codParams) {
+                    const trimmed = String(this.codParams).trim();
+                    const parsed = (trimmed.startsWith('[') || trimmed.startsWith('{'))
+                        ? (new Function(`return ${trimmed}`))()
+                        : trimmed;
+                    program['params'] = Array.isArray(parsed) ? parsed : [parsed];
+                }
 
+                this.menuDatasulService.callProgress(program);
+                break;
+            case 'THF':
+                this.menuDatasulService.openTHF(this.codProgMenu, this.codParams, this.openInParent);
+                break;
+            case 'PO-UI':
+                this.menuDatasulService.openPath(this.codProgMenu, this.codParams, this.openInParent);
+                break;
+        }
+    }
+
+    executeNotification(): void {
         const notification = {
             type: 'success',
             title: 'Operação foi executada com Sucesso.',
@@ -879,6 +913,12 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
             { label: this.literals?.ems2, value: 'EMS2' }
         ]
 
+        this.programTypeOptions = [
+            { label: this.literals?.progress, value: 'PROGRESS' },
+            { label: this.literals?.thf, value: 'THF' },
+            { label: this.literals?.poui, value: 'PO-UI' }
+        ]
+
         this.tableActions = [
             { action: this.detail.bind(this), label: this.literals['detail'], icon: ' an an-file' },
             { action: this.edit.bind(this), label: this.literals['edit'], icon: ' an an-pencil-simple' },
@@ -932,7 +972,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
             { label: this.literals['upload'], action: this.upload.bind(this) },
             { label: this.literals['parallel'], action: this.parallel.bind(this) },
             { label: this.literals['selectLine'], action: this.selectLine.bind(this) },
-            { label: this.literals['execMenu'], action: this.execMenu.bind(this) }
+            { label: this.literals['execMenu'], action: this.openExecMenu.bind(this) }
         ];
 
         this.resetFilters();

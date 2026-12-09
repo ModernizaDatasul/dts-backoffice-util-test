@@ -69,5 +69,14 @@ export const customerMaintEs = {
     getDataSchedule: 'Busca Dados Agenda',
     selectLine: 'Seleciona Linha',
     execMenu: 'Executa Prog Menu',
-    uploadMessage: 'Ingrese un <b>archivo</b> válido para ser enviado al <i><b>Servidor</b></i> !!!'
+    uploadMessage: 'Ingrese un <b>archivo</b> válido para ser enviado al <i><b>Servidor</b></i> !!!',
+
+    program: 'Programa',
+    parameters: 'Parâmetros',
+    programType: 'Tipo de Programa',
+    progress: 'Progress',
+    thf: 'THF',
+    poui: 'PO-UI',
+    openInParent: 'Abrir en la misma Pestaña del Navegador',
+    notification: 'Notificación'
 };

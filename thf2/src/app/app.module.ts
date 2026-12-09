@@ -3,9 +3,6 @@ import { DEFAULT_CURRENCY_CODE, LOCALE_ID, NgModule } from '@angular/core';
 import localePt from '@angular/common/locales/pt';
 import localeEs from '@angular/common/locales/es';
 import localeEn from '@angular/common/locales/en';
-import '@progress/kendo-angular-intl/locales/pt/all';
-import '@progress/kendo-angular-intl/locales/es/all';
-import '@progress/kendo-angular-intl/locales/en/all';
 import { FormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -30,9 +27,6 @@ import { ContactService } from './shared/services/contact.service';
 import { customerDashPt } from './shared/literals/i18n/customer-dash-pt';
 import { customerDashEn } from './shared/literals/i18n/customer-dash-en';
 import { customerDashEs } from './shared/literals/i18n/customer-dash-es';
-import { kendoPt } from './shared/literals/i18n/kendo-pt';
-import { kendoEn } from './shared/literals/i18n/kendo-en';
-import { kendoEs } from './shared/literals/i18n/kendo-es';
 import { testePt } from './shared/literals/i18n/teste-pt';
 import { testeEn } from './shared/literals/i18n/teste-en';
 import { testeEs } from './shared/literals/i18n/teste-es';
@@ -76,13 +70,6 @@ const i18nConfig: PoI18nConfig = {
             'en-US': customerDashEn,
             'en': customerDashEn,
             'es': customerDashEs
-        },
-        kendo: {
-            'pt-BR': kendoPt,
-            'pt': kendoPt,
-            'en-US': kendoEn,
-            'en': kendoEn,
-            'es': kendoEs
         },
         teste: {
             'pt-BR': testePt,
