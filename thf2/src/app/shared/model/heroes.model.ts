@@ -8,12 +8,12 @@ export interface IHeroes {
 }
 
 export class Heroes implements IHeroes {
-    value: number;
-    label: string;
-    nickname: string;
-    email: string;
-    salary: number;
-    image: string;
+    value = 0;
+    label = '';
+    nickname = '';
+    email = '';
+    salary = 0;
+    image = '';
 
     constructor(values: object = {}) {
         Object.assign(this, values);

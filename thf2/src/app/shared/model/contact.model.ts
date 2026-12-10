@@ -5,9 +5,9 @@ export interface IContact {
 }
 
 export class Contact implements IContact {
-    seq: number;
-    name: string;
-    phone: string;
+    seq = 0;
+    name = '';
+    phone = '';
 
     constructor(values: object = {}) {
         Object.assign(this, values);

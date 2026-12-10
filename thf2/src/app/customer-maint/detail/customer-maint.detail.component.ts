@@ -20,17 +20,17 @@ export class CustomerMaintDetailComponent implements OnInit, OnDestroy {
 
     literals: Record<string, string> = {};
 
-    breadcrumb: PoBreadcrumb;
+    breadcrumb!: PoBreadcrumb;
 
-    servCustomerSubscription$: Subscription;
+    servCustomerSubscription$!: Subscription;
 
     expandables = [''];
 
-    statusOptions: PoRadioGroupOption[];
+    statusOptions: PoRadioGroupOption[] = [];
 
     customer: ICustomer = new Customer();
 
-    contactColumns: PoTableColumn[];
+    contactColumns: PoTableColumn[] = [];
     contactItems: IContact[] = new Array<IContact>();
 
     constructor(
@@ -56,7 +56,7 @@ export class CustomerMaintDetailComponent implements OnInit, OnDestroy {
 
             this.breadcrumbControlService.addBreadcrumb(this.literals['customerMaintDetail'], this.activatedRoute);
 
-            const code = this.activatedRoute.snapshot.paramMap.get('id');
+            const code = this.activatedRoute.snapshot.paramMap.get('id') || '';
 
             this.setupComponents();
 

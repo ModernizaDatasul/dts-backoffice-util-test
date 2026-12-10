@@ -12,14 +12,14 @@ import { TotvsResponse } from 'dts-backoffice-util';
     standalone: false
 })
 export class HeroesMaintComponent implements OnInit {
-    @ViewChild('fieldId', { static: true }) fieldId: PoDecimalComponent;
+    @ViewChild('fieldId', { static: true }) fieldId!: PoDecimalComponent;
     //@ViewChild('fieldSalary', { static: true }) fieldSalary: PoDecimalComponent;
 
-    heroesColumns: PoTableColumn[];
-    heroesItems: IHeroes[];
+    heroesColumns: PoTableColumn[] = [];
+    heroesItems: IHeroes[] = [];
 
     //zoomHeroesColumns: Array<PoLookupColumn>;
-    zoomHeroesColumns: PoTableColumn[];
+    zoomHeroesColumns: PoTableColumn[] = [];
 
     hero: IHeroes = new Heroes();
 
@@ -51,7 +51,7 @@ export class HeroesMaintComponent implements OnInit {
 
     searchHeroes(): void {
         this.heroesService
-            .query(null)
+            .query([])
             .subscribe((response: TotvsResponse<IHeroes>) => {
                 if (response && response.items) {
                     this.heroesItems = response.items;
@@ -69,8 +69,10 @@ export class HeroesMaintComponent implements OnInit {
 
     focusInternalInput(idField: string) {
         const fieldComponent = document.getElementById(idField);
+        if (!fieldComponent) { return; }
+
         const fieldInput = (fieldComponent.getElementsByClassName('po-input') as unknown as HTMLInputElement[])[0];
-        fieldInput.focus();
+        fieldInput?.focus();
     }
 
     cleanValid(): void {

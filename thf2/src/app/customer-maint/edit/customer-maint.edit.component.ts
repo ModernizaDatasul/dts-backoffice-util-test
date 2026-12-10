@@ -21,32 +21,32 @@ import { BreadcrumbControlService } from 'dts-backoffice-util';
     standalone: false
 })
 export class CustomerMaintEditComponent implements OnInit, OnDestroy {
-    @ViewChild('modalEditContact', { static: true }) modalEditContact: PoModalComponent;
+    @ViewChild('modalEditContact', { static: true }) modalEditContact!: PoModalComponent;
 
     literals: Record<string, string> = {};
 
-    breadcrumb: PoBreadcrumb;
+    breadcrumb!: PoBreadcrumb;
 
-    isEdit: boolean;
+    isEdit = false;
 
-    statusOptions: PoRadioGroupOption[];
+    statusOptions: PoRadioGroupOption[] = [];
 
-    zoomCountryColumns: PoLookupColumn[];
+    zoomCountryColumns: PoLookupColumn[] = [];
 
-    servCustomerSubscription$: Subscription;
+    servCustomerSubscription$!: Subscription;
 
-    confirmContact: PoModalAction;
-    cancelContact: PoModalAction;
+    confirmContact!: PoModalAction;
+    cancelContact!: PoModalAction;
 
     expandables = [''];
 
-    fieldValidUtil: FieldValidationUtil;
+    fieldValidUtil!: FieldValidationUtil;
 
     customer: ICustomer = new Customer();
     contact: IContact = new Contact();
 
-    contactColumns: PoTableColumn[];
-    contactTableActions: PoTableAction[];
+    contactColumns: PoTableColumn[] = [];
+    contactTableActions: PoTableAction[] = [];
 
     constructor(
         private poI18nPipe: PoI18nPipe,
@@ -72,7 +72,7 @@ export class CustomerMaintEditComponent implements OnInit, OnDestroy {
 
             this.fieldValidUtil = new FieldValidationUtil(this.poNotification, this.poI18nPipe, this.literals);
 
-            const code = this.activatedRoute.snapshot.paramMap.get('id');
+            const code = this.activatedRoute.snapshot.paramMap.get('id') || '';
 
             this.isEdit = (code) ? true : false;
 

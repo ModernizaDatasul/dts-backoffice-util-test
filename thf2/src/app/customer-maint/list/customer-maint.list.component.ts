@@ -34,65 +34,65 @@ import { MenuDatasulService } from 'dts-backoffice-util';
     standalone: false
 })
 export class CustomerMaintListComponent implements OnInit, OnDestroy {
-    @ViewChild('poPageList', { static: true }) poPageList: PoPageListComponent;
-    @ViewChild('modalAdvanceSearch', { static: true }) modalAdvanceSearch: PoModalComponent;
-    @ViewChild('modalTotalByStatus', { static: true }) modalTotalByStatus: PoModalComponent;
-    @ViewChild('modalScheduleRPW', { static: true }) modalScheduleRPW: PoModalComponent;
-    @ViewChild('modalOrderGeneration', { static: true }) modalOrderGeneration: PoModalComponent;
-    @ViewChild('modalUpload', { static: true }) modalUpload: PoModalComponent;
-    @ViewChild('modalExecMenu', { static: true }) modalExecMenu: PoModalComponent;
-    @ViewChild('schParamEMS5', { static: false }) schParamEMS5: TotvsScheduleExecutionComponent;
-    @ViewChild('schParamEMS2', { static: false }) schParamEMS2: TotvsScheduleExecutionComponent;
-    @ViewChild('uploadFiles', { static: true }) uploadFiles: PoUploadComponent;
-    @ViewChild('TableCustomer', { static: true }) TableCustomer: PoTableComponent;
+    @ViewChild('poPageList', { static: true }) poPageList!: PoPageListComponent;
+    @ViewChild('modalAdvanceSearch', { static: true }) modalAdvanceSearch!: PoModalComponent;
+    @ViewChild('modalTotalByStatus', { static: true }) modalTotalByStatus!: PoModalComponent;
+    @ViewChild('modalScheduleRPW', { static: true }) modalScheduleRPW!: PoModalComponent;
+    @ViewChild('modalOrderGeneration', { static: true }) modalOrderGeneration!: PoModalComponent;
+    @ViewChild('modalUpload', { static: true }) modalUpload!: PoModalComponent;
+    @ViewChild('modalExecMenu', { static: true }) modalExecMenu!: PoModalComponent;
+    @ViewChild('schParamEMS5', { static: false }) schParamEMS5!: TotvsScheduleExecutionComponent;
+    @ViewChild('schParamEMS2', { static: false }) schParamEMS2!: TotvsScheduleExecutionComponent;
+    @ViewChild('uploadFiles', { static: true }) uploadFiles!: PoUploadComponent;
+    @ViewChild('TableCustomer', { static: true }) TableCustomer!: PoTableComponent;
 
     literals: Record<string, string> = {};
 
-    breadcrumb: PoBreadcrumb;
+    breadcrumb!: PoBreadcrumb;
 
     expandables = [''];
 
-    statusLabelList: PoTableColumnLabel[];
+    statusLabelList: PoTableColumnLabel[] = [];
 
     disclaimers: PoDisclaimer[] = [];
-    disclaimerGroup: PoDisclaimerGroup;
+    disclaimerGroup!: PoDisclaimerGroup;
 
-    disclaimerUtil: DisclaimerUtil;
-    fieldValidUtil: FieldValidationUtil;
+    disclaimerUtil!: DisclaimerUtil;
+    fieldValidUtil!: FieldValidationUtil;
 
-    filterSettings: PoPageFilter;
+    filterSettings!: PoPageFilter;
 
-    confirmAdvSearchAction: PoModalAction;
-    cancelAdvSearchAction: PoModalAction;
+    confirmAdvSearchAction!: PoModalAction;
+    cancelAdvSearchAction!: PoModalAction;
 
-    confirmScheduleRPW: PoModalAction;
-    cancelScheduleRPW: PoModalAction;
+    confirmScheduleRPW!: PoModalAction;
+    cancelScheduleRPW!: PoModalAction;
 
-    confirmUpload: PoModalAction;
-    cancelUpload: PoModalAction;
+    confirmUpload!: PoModalAction;
+    cancelUpload!: PoModalAction;
 
-    filterCode: IFilterRangeNumber;
-    filterAdmissDate: PoDatepickerRange;
+    filterCode!: IFilterRangeNumber;
+    filterAdmissDate!: PoDatepickerRange;
 
-    filterBranchList: string[];
-    zoomBranchColumns: PoLookupColumn[];
+    filterBranchList: string[] = [];
+    zoomBranchColumns: PoLookupColumn[] = [];
     filterParamsBranch = { multiple: true };
 
-    filterCountryList: string[];
-    zoomCountryColumns: PoLookupColumn[];
+    filterCountryList: string[] = [];
+    zoomCountryColumns: PoLookupColumn[] = [];
     filterParamsCountry = { multiple: true };
 
-    filterStatusList: number[];
-    filterStatusOptions: PoSelectOption[];
-    filterActive: boolean;
+    filterStatusList: number[] = [];
+    filterStatusOptions: PoSelectOption[] = [];
+    filterActive = false;
 
-    servCustomerSubscription$: Subscription;
-    servBranchSubscription$: Subscription;
-    servCountrySubscription$: Subscription;
-    servOrderSubscription$: Subscription;
+    servCustomerSubscription$!: Subscription;
+    servBranchSubscription$!: Subscription;
+    servCountrySubscription$!: Subscription;
+    servOrderSubscription$!: Subscription;
 
-    columns: PoTableColumn[];
-    tableActions: PoTableAction[];
+    columns: PoTableColumn[] = [];
+    tableActions: PoTableAction[] = [];
     items: ICustomer[] = new Array<ICustomer>();
 
     hasNext = false;
@@ -100,21 +100,21 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     pageSize = 10;
 
     orderLoading = false;
-    orderColumns: PoTableColumn[];
+    orderColumns: PoTableColumn[] = [];
     orderItems: IOrder[] = new Array<IOrder>();
     orderHasNext = false;
     orderCurrentPage = 1;
 
-    columnsTotalByStatus: PoTableColumn[];
-    itemsTotalByStatus: object[];
+    columnsTotalByStatus: PoTableColumn[] = [];
+    itemsTotalByStatus: object[] = [];
 
-    executionServer: string;
-    jobScheduleID: string;
-    executionID: string;
-    schedExecSubscription$: Subscription;
-    zoomRpwServiceColumns: PoLookupColumn[];
+    executionServer = '';
+    jobScheduleID = '';
+    executionID = '';
+    schedExecSubscription$!: Subscription;
+    zoomRpwServiceColumns: PoLookupColumn[] = [];
 
-    pageActions: PoPageAction[];
+    pageActions: PoPageAction[] = [];
 
     productRpw = 'EMS5';
     productRpwOptions = new Array<PoRadioGroupOption>();
@@ -124,8 +124,8 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     paramSelectionsRpw = new Array<object>();
     disableParamRpw = true;
 
-    fileToSend: object;
-    public apiUploadUrl: string;
+    fileToSend: any = {};
+    public apiUploadUrl = '';
 
     initPos = true;
 
@@ -174,15 +174,15 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
         });
     }
 
-    fieldRpwServiceFormat(value) {
+    fieldRpwServiceFormat(value: any) {
         return `${value.code} - ${value.name}`;
     }
 
-    fieldBranchFormat(value) {
+    fieldBranchFormat(value: any) {
         return `${value.branchCode} - ${value.branchName}`;
     }
 
-    fieldCountryFormat(value) {
+    fieldCountryFormat(value: any) {
         return `${value.countryCode} - ${value.countryName}`;
     }
 
@@ -201,7 +201,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
                 if (response && response.items) {
                     this.items = [...this.items, ...response.items];
-                    this.hasNext = response.hasNext;
+                    this.hasNext = response.hasNext || false;
                 }
 
                 if (this.initPos) {
@@ -225,19 +225,19 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     }
 
     getCountry(respCustomer: TotvsResponse<ICustomer>): TotvsResponse<ICustomer> {
-        respCustomer.items.forEach(customer => {
+        respCustomer.items.forEach((customer: ICustomer & { countryName?: string }) => {
             if (customer.country) {
                 this.servCountry
-                    .getById(customer.country, null)
+                    .getById(customer.country, [])
                     .subscribe((response: ICountry) => {
-                        customer['countryName'] = response.countryName;
+                        customer.countryName = response.countryName;
                     });
             }
         });
         return respCustomer;
     }
 
-    searchBy(filter = null): void {
+    searchBy(filter = ''): void {
         this.disclaimers = [];
 
         this.addDisclaimer([
@@ -265,11 +265,11 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
         // Inicia os Campos de Filtros
         this.filterCode = FilterRangeUtil.makeFilterRangeNumber(0, 999999999);
-        this.filterAdmissDate = null;
-        this.filterBranchList = null;
-        this.filterCountryList = null;
-        this.filterStatusList = null;
-        this.filterActive = null;
+        this.filterAdmissDate = { start: '', end: '' };
+        this.filterBranchList = [];
+        this.filterCountryList = [];
+        this.filterStatusList = [];
+        this.filterActive = false;
     }
 
     refreshFilters(): void {
@@ -437,7 +437,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
         this.schedExecSubscription$ = this.scheduleExecution
             .createExecutionForNow(execParam, true)
-            .subscribe((response: object) => {
+            .subscribe((response: any) => {
 
                 console.log('Criou a Agenda...: ', response);
 
@@ -543,7 +543,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
                 if (response && response.items) {
                     this.orderItems = [...this.orderItems, ...response.items];
-                    this.orderHasNext = response.hasNext;
+                    this.orderHasNext = response.hasNext || false;
                 }
 
                 if (this.orderItems.length === 0) { this.orderCurrentPage = 1; }
@@ -554,7 +554,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
         this.itemsTotalByStatus = [];
         this.servCustomerSubscription$ = this.servCustomer
             .getTotalByStatus()
-            .subscribe((response: TotvsResponse<IOrder>) => {
+            .subscribe((response: TotvsResponse<object>) => {
                 if (response && response.items) {
                     this.itemsTotalByStatus = response.items;
                 }
@@ -633,7 +633,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
         this.modalScheduleRPW.close();
     }
 
-    endExecutionScheduleRPW(event): void {
+    endExecutionScheduleRPW(event: any): void {
         console.log('terminou:', event);
 
         if (this.productRpw === 'EMS5') {
@@ -647,11 +647,11 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     downloadFile() {
         this.servCustomerSubscription$ = this.servCustomer
             .getFile('1')  // Método do Serviço de Cliente que devolve do BackEnd um arquivo em base64
-            .subscribe((response: object) => {
+            .subscribe((response: any) => {
 
                 if (response) {
                     if (response['files']) {
-                        response['files'].map(file => {
+                        response['files'].map((file: { content: any, filename: string }) => {
                             FileUtil.downloadFile(file['content'], file['filename']);
                         });
                     } else {
@@ -662,11 +662,11 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
         this.servCustomerSubscription$ = this.servCustomer
             .getFileServer('entity.json')  // Método do Serviço de Cliente que devolve do BackEnd um arquivo em base64
-            .subscribe((response: Object) => {
+            .subscribe((response: any) => {
 
                 if (response) {
                     if (response['files']) {
-                        response['files'].map(file => {
+                        response['files'].map((file: { content: any, filename: string }) => {
                             FileUtil.downloadFile(file['content'], file['filename']);
                         });
                     } else {
@@ -710,13 +710,13 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
         console.log('fileToSend', this.fileToSend);
 
         FileUtil.fileToB64(this.fileToSend[0].rawFile).then(
-            (data: string) => console.log('fileToB64', data)
+            (data: unknown) => console.log('fileToB64', data)
         );
 
         this.uploadFiles.sendFiles();
     }
 
-    onAddParamsToUpload(event): void {
+    onAddParamsToUpload(event: any): void {
         event.data = { id: 'id do usuario' };
         console.log('event', event);
     }
@@ -760,7 +760,8 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     selectLine(): void {
         const idx = this.items.findIndex(item => item.code === 3);
         if (idx !== -1) {
-            this.items[idx]['$selected'] = true;
+            let CustomerRow: ICustomer & { $selected?: boolean } = this.items[idx];
+            CustomerRow.$selected = true;
         }
 
         //this.TableCustomer.selectRowItem(item => item.code === 3);
@@ -801,15 +802,15 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
         switch (this.programType) {
             case 'PROGRESS':
-                let program = {};
-                program['prg'] = this.codProgMenu;
+                const program: { prg?: string; params?: Array<any> } = {};
+                program.prg = this.codProgMenu;
 
                 if (this.codParams) {
                     const trimmed = String(this.codParams).trim();
                     const parsed = (trimmed.startsWith('[') || trimmed.startsWith('{'))
                         ? (new Function(`return ${trimmed}`))()
                         : trimmed;
-                    program['params'] = Array.isArray(parsed) ? parsed : [parsed];
+                    program.params = Array.isArray(parsed) ? parsed : [parsed];
                 }
 
                 this.menuDatasulService.callProgress(program);
@@ -835,7 +836,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     vldSegurMenu(): void {
         this.menuDatasulService
             .programSecurity('html.cashControl')
-            .subscribe((response: object[]) => {
+            .subscribe((response: any) => {
                 console.log('response:', response[0]);
             });
 
@@ -846,7 +847,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
 
         this.menuDatasulService
             .programSecurity(programList)
-            .subscribe((response: object[]) => {
+            .subscribe((response: any) => {
                 console.log('response:', response);
             });
     }
@@ -942,7 +943,7 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
             { property: 'code', label: this.literals['code'], type: 'number' },
             {
                 property: 'shortName', label: this.literals['shortName'], type: 'link',
-                action: (value, row) => { this.detail(row); }
+                action: (value: unknown, row: ICustomer) => { this.detail(row); }
             },
             { property: 'name', label: this.literals['name'], type: 'string' },
             { property: 'admissDate', label: this.literals['admissDate'], type: 'date' },
@@ -985,8 +986,8 @@ export class CustomerMaintListComponent implements OnInit, OnDestroy {
     }
 
     loadLocalStorage(key: string): object {
-        if (typeof (Storage) === 'undefined') { return; }
-        return JSON.parse(localStorage.getItem(`customer-maint.${key}`));
+        if (typeof (Storage) === 'undefined') { return {}; }
+        return JSON.parse(localStorage.getItem(`customer-maint.${key}`) || '');
     }
 
     ngOnDestroy(): void {

@@ -13,13 +13,13 @@ import { CustomerService } from '../../shared/services/customer.service';
     standalone: false
 })
 export class CustMaintDynamicDetail2Component implements OnInit, OnDestroy {
-    public metadata = {};
-    public serviceApi: string;
+    public metadata: Record<string, any> = {};
+    public serviceApi = '';
 
-    breadcrumb: PoBreadcrumb;
+    breadcrumb!: PoBreadcrumb;
 
-    private servCustomerSubscription$: Subscription;
-    public pageCustomAction: PoPageAction[];
+    private servCustomerSubscription$!: Subscription;
+    public pageCustomAction: PoPageAction[] = [];
 
     constructor(
         private activatedRoute: ActivatedRoute,
@@ -35,7 +35,7 @@ export class CustMaintDynamicDetail2Component implements OnInit, OnDestroy {
     }
 
     getMetadata() {
-        const code = this.activatedRoute.snapshot.paramMap.get('id');
+        const code = this.activatedRoute.snapshot.paramMap.get('id') || '';
 
         this.servCustomerSubscription$ = this.servCustomer
             .getMetadata('detail', code)

@@ -4,8 +4,8 @@ export interface IBranch {
 }
 
 export class Branch implements IBranch {
-    branchCode: string;
-    branchName: string;
+    branchCode = '';
+    branchName = '';
 
     constructor(values: object = {}) {
         Object.assign(this, values);

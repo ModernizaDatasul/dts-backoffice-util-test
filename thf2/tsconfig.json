@@ -1,7 +1,6 @@
 {
     "compileOnSave": false,
     "compilerOptions": {
-      "baseUrl": "./",
       "experimentalDecorators": true,
       "resolveJsonModule": true,
       "allowSyntheticDefaultImports": true,

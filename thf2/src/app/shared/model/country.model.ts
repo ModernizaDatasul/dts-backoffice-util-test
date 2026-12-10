@@ -4,8 +4,8 @@ export interface ICountry {
 }
 
 export class Country implements ICountry {
-    countryCode: string;
-    countryName: string;
+    countryCode = '';
+    countryName = '';
 
     constructor(values: object = {}) {
         Object.assign(this, values);

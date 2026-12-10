@@ -13,12 +13,12 @@ import { CustomerService } from '../../shared/services/customer.service';
     standalone: false
 })
 export class CustMaintDynamicEditComponent implements OnInit, OnDestroy {
-    public metadata = {};
-    public serviceApi: string;
+    public metadata: Record<string, any> = {};
+    public serviceApi = '';
 
-    breadcrumb: PoBreadcrumb;
+    breadcrumb!: PoBreadcrumb;
 
-    private servCustomerSubscription$: Subscription;
+    private servCustomerSubscription$!: Subscription;
 
     constructor(
         private activatedRoute: ActivatedRoute,

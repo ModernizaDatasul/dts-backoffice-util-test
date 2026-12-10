@@ -26,7 +26,7 @@ export class HeroesViewComponent implements OnInit {
 
     searchHeroes(): void {
         this.heroesService
-            .query(null)
+            .query([])
             .subscribe((response: TotvsResponse<IHeroes>) => {
                 if (response && response.items) {
                     this.listHeroes = response.items;

@@ -4,19 +4,19 @@ import { IOderLine } from './order-line.model';
 export interface IOrder {
     customer: number;
     ordNumber: number;
-    issueDate: Date;
+    issueDate: Date | null;
     ordValue: number;
     status: number;
     orderLines: IOderLine[];
 }
 
 export class Order implements IOrder {
-    customer: number;
-    ordNumber: number;
-    issueDate: Date;
-    ordValue: number;
-    status: number;
-    orderLines: IOderLine[];
+    customer = 0;
+    ordNumber = 0;
+    issueDate: Date | null = null;
+    ordValue = 0;
+    status = 0;
+    orderLines: IOderLine[] = [];
 
     constructor(values: object = {}) {
         Object.assign(this, values);
@@ -41,8 +41,8 @@ export class Order implements IOrder {
     get $ordNumber(): number { return this.ordNumber; }
     set $ordNumber(value: number) { this.ordNumber = value; }
 
-    get $issueDate(): Date { return this.issueDate; }
-    set $issueDate(value: Date) { this.issueDate = value; }
+    get $issueDate(): Date | null { return this.issueDate; }
+    set $issueDate(value: Date | null) { this.issueDate = value; }
 
     get $ordValue(): number { return this.ordValue; }
     set $ordValue(value: number) { this.ordValue = value; }

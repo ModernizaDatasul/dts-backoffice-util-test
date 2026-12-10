@@ -13,7 +13,7 @@ import { forkJoin, Subscription } from 'rxjs';
 export class TesteComponent implements OnInit, OnDestroy {
     literals: Record<string, string> = {};
 
-    servSubscription$: Subscription;
+    servSubscription$!: Subscription;
 
     constructor(
         private poI18nPipe: PoI18nPipe,

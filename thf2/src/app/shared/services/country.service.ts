@@ -37,19 +37,19 @@ export class CountryService {
             filters.push({ property: 'countryCode', value: params.filter });
         }
 
-        return this.query(filters, null, params.page, params.pageSize);
+        return this.query(filters, [], params.page, params.pageSize);
     }
 
-    getObjectByValue(id: string, filterParams: object): Observable<object> {
+    getObjectByValue(id: string, filterParams: any): Observable<object> {
         if (filterParams && filterParams['multiple']) {
             const paramId = Array.isArray(id) ? id : [id];
 
             const filters = new Array<PoDisclaimer>();
             filters.push({ property: 'countryCode', value: paramId.join(',') });
 
-            return this.query(filters, null, 1, 999).pipe(map((resp: TotvsResponse<ICountry>) => resp.items));
+            return this.query(filters, [], 1, 999).pipe(map((resp: TotvsResponse<ICountry>) => resp.items));
         } else { 
-            return this.getById(id, null);
+            return this.getById(id, []);
         }
     }
 

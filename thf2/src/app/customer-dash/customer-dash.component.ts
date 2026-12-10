@@ -20,39 +20,39 @@ import { IScheduleParameters } from 'dts-backoffice-util';
     standalone: false
 })
 export class CustomerDashComponent implements OnInit, OnDestroy {
-    @ViewChild('schParam', { static: true }) schParam: TotvsScheduleExecutionComponent;
+    @ViewChild('schParam', { static: true }) schParam!: TotvsScheduleExecutionComponent;
 
     literals: Record<string, string> = {};
 
-    breadcrumb: PoBreadcrumb;
+    breadcrumb!: PoBreadcrumb;
 
     expandables = [''];
 
-    servCustomerSubscription$: Subscription;
-    servOrderSubscription$: Subscription;
+    servCustomerSubscription$!: Subscription;
+    servOrderSubscription$!: Subscription;
 
-    customerOptions: PoSelectOption[];
+    customerOptions: PoSelectOption[] = [];
     selectCustomer = 0;
     customer: ICustomer = new Customer();
 
     disableCustDetail = true;
 
-    orderColumns: PoTableColumn[]
+    orderColumns: PoTableColumn[] = [];
     orderItems: IOrder[] = new Array<IOrder>();
 
     hasNext = false;
     currentPage = 1;
     pageSize = 20;
 
-    orderStatusLabelList: PoTableColumnLabel[];
-    customerStatusLabelList: PoTableColumnLabel[];
+    orderStatusLabelList: PoTableColumnLabel[] = [];
+    customerStatusLabelList: PoTableColumnLabel[] = [];
 
-    scheduleParms: IScheduleParameters;
+    scheduleParms!: IScheduleParameters;
 
     showNewAba = true;
 
-    enabledStates: string[];
-    initialSelectedState: string;
+    enabledStates: string[] = [];
+    initialSelectedState = '';
 
     constructor(
         private poI18nPipe: PoI18nPipe,
@@ -68,7 +68,7 @@ export class CustomerDashComponent implements OnInit, OnDestroy {
 
     ngOnInit(): void {
         //this.initialSelectedState = "SC";
-        this.enabledStates = ["SC", "RJ", "PR", "SP", "MT","BA"];
+        this.enabledStates = ["SC", "RJ", "PR", "SP", "MT", "BA"];
 
         forkJoin([
             this.poI18nService.getLiterals(),
@@ -154,7 +154,7 @@ export class CustomerDashComponent implements OnInit, OnDestroy {
 
                 if (response && response.items) {
                     this.orderItems = [...this.orderItems, ...response.items];
-                    this.hasNext = response.hasNext;
+                    this.hasNext = response.hasNext || false;
                 }
 
                 if (this.orderItems.length === 0) { this.currentPage = 1; }
@@ -203,11 +203,12 @@ export class CustomerDashComponent implements OnInit, OnDestroy {
     private loadLocalStorage(): void {
         if (typeof (Storage) === 'undefined') { return; }
 
-        this.selectCustomer = +localStorage.getItem('customerDash.selectCustomer');
-        this.scheduleParms = JSON.parse(localStorage.getItem('customerDash.schParam'));
+        this.selectCustomer = Number(localStorage.getItem('customerDash.selectCustomer') || 0);
+        const storedScheduleParms = localStorage.getItem('customerDash.schParam');
+        if (storedScheduleParms) { this.scheduleParms = JSON.parse(storedScheduleParms); }
     }
 
-    endExecutionScheduleRPW(event): void {
+    endExecutionScheduleRPW(event: any): void {
         console.log('terminou:', event);
         this.scheduleParms = event;
         this.saveLocalStorage();

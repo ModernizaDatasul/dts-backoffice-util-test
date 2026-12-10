@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PoPageDynamicTableComponent, PoPageDynamicTableCustomTableAction } from '@po-ui/ng-templates';
 import { Subscription } from 'rxjs';
 import { CustomerService } from '../../shared/services/customer.service';
-import { Customer } from '../../shared/model/customer.model';
+import { Customer, ICustomer } from '../../shared/model/customer.model';
 
 @Component({
     selector: 'app-cust-maint-dynamic-list',
@@ -13,14 +13,14 @@ import { Customer } from '../../shared/model/customer.model';
     standalone: false
 })
 export class CustMaintDynamicListComponent implements OnInit, OnDestroy {
-    @ViewChild('dynamicTable', { static: true }) dynamicTable: PoPageDynamicTableComponent;
+    @ViewChild('dynamicTable', { static: true }) dynamicTable!: PoPageDynamicTableComponent;
 
-    public metadata = {};
-    public serviceApi: string;
+    public metadata: Record<string, any> = {};
+    public serviceApi = '';
 
-    private servCustomerSubscription$: Subscription;
+    private servCustomerSubscription$!: Subscription;
 
-    public tableCustomActions: PoPageDynamicTableCustomTableAction[];
+    public tableCustomActions: PoPageDynamicTableCustomTableAction[] = [];
 
     constructor(
         private activatedRoute: ActivatedRoute,
@@ -53,12 +53,13 @@ export class CustMaintDynamicListComponent implements OnInit, OnDestroy {
     update(cust: Customer) {
         //this.dynamicTable.updateDataTable({ page: 1 });
 
-        this.servCustomer.changeStatus(cust.code + '', cust.status + 1).subscribe((response: Customer) => {
-            if (response) {
-                Object.assign(cust, response);
-            }
-            console.log("alterou");
-        })
+        this.servCustomer.changeStatus(cust.code + '', cust.status + 1)
+            .subscribe((response: ICustomer) => {
+                if (response) {
+                    Object.assign(cust, response);
+                }
+                console.log("alterou");
+            })
 
         /*this.servCustomer.delete(cust.code + '').subscribe(() => {
             this.dynamicTable.updateDataTable();

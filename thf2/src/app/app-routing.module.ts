@@ -49,7 +49,7 @@ const routes: Routes = [
         {
             provide: 'externalUrlRedirectResolver',
             useValue: (route: ActivatedRouteSnapshot) => {
-                window.location.href = (route.data as object)['externalUrl'];
+                window.location.href = route.data['externalUrl'];
             }
         }
     ],

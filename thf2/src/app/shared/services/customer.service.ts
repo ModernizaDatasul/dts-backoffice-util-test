@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { PoDisclaimer, PoLookupFilteredItemsParams } from '@po-ui/ng-components';
+import { PoDisclaimer, PoLookupFilteredItemsParams, PoLookupResponseApi } from '@po-ui/ng-components';
 import { Observable } from 'rxjs';
 import { ICustomer, Customer } from '../model/customer.model';
 import { TotvsResponse } from 'dts-backoffice-util';
@@ -50,14 +50,22 @@ export class CustomerService {
         return this.http.get<TotvsResponse<ICustomer>>(url, this.headers);
     }
 
-    getFilteredItems(params: PoLookupFilteredItemsParams): Observable<ICustomer> {
-        const header = { params: { page: params.page.toString(), pageSize: params.pageSize.toString() } };
-
+    getFilteredItems(params: PoLookupFilteredItemsParams): Observable<PoLookupResponseApi> {
+        let filters: PoDisclaimer[] = [];
         if (params.filter && params.filter.length > 0) {
-            header.params['code'] = params.filter;
+            filters.push({ property: 'code', value: params.filter });
         }
 
-        return this.http.get<ICustomer>(`${this.apiBaseUrl}`, header);
+        let page = params.page || 0;
+        let pageSize = params.pageSize || 0;
+
+        const url = this.getUrl(this.apiBaseUrl, filters, [], page, pageSize);
+
+        if (params.filterParams && params.filterParams.loading) {
+            return this.http.get<PoLookupResponseApi>(url, this.headers);
+        } else {
+            return this.http.get<PoLookupResponseApi>(url);
+        }
     }
 
     getObjectByValue(id: string): Observable<ICustomer> {
@@ -104,21 +112,21 @@ export class CustomerService {
     }
 
     changeStatus(id: string, status: number): Observable<ICustomer> {
-        const model = {};
-        model['status'] = status;
+        const model = { status: 0 };
+        model.status = status;
 
         return this.http.post<ICustomer>(`${this.apiBaseUrl}/${id}/changeStatus`, model, this.headers);
     }
 
-    getTotalByStatus(): Observable<object> {
-        return this.http.get('/customer/totByStatus', this.headers);
+    getTotalByStatus(): Observable<TotvsResponse<object>> {
+        return this.http.get<TotvsResponse<object>>('/customer/totByStatus', this.headers);
     }
 
     getUrl(urlBase: string, filters: PoDisclaimer[], expandables: string[], page: number, pageSize: number): string {
         const urlParams = new Array<string>();
 
-        urlParams.push(`pageSize=${pageSize}`);
-        urlParams.push(`page=${page}`);
+        if (page > 0) { urlParams.push(`page=${page}`); }
+        if (pageSize > 0) urlParams.push(`pageSize=${pageSize}`);
 
         const lstExpandables = this.getExpandables(expandables);
         if (lstExpandables !== '') { urlParams.push(lstExpandables); }

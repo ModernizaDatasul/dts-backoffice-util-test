@@ -6,10 +6,10 @@ export interface IOderLine {
 }
 
 export class OderLine implements IOderLine {
-    seq: number;
-    item: string;
-    qtd: number;
-    itemValue: number;
+    seq = 0;
+    item = '';
+    qtd = 0;
+    itemValue = 0;
 
     constructor(values: object = {}) {
         Object.assign(this, values);
